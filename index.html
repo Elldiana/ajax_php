@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Basit AJAX Örneği</title>
+</head>
+<body>
+    <h3>KDV Hesaplama Aracı</h3>
+    
+    <input type="number" id="fiyat" placeholder="Fiyat girin (Örn: 100)">
+    <button onclick="kdvHesapla()">Hesapla</button>
+    
+    <p id="sonucKutusu" style="font-weight: bold; color: blue;"></p>
+
+    <script>
+        async function kdvHesapla() {
+            // 1. Kutudaki sayıyı al
+            const girilenFiyat = document.getElementById("fiyat").value;
+
+            // 2. Veriyi paketle (Postacıya verilecek zarf)
+            const veri = new FormData();
+            veri.append('fiyat', girilenFiyat);
+
+            // 3. PHP'ye gönder (Fetch)
+            // veritabanı yok, sadece matematik işlemi yapacak dosyaya gidiyoruz.
+            const istek = await fetch('hesapla.php', {
+                method: 'POST',
+                body: veri
+            });
+
+            // 4. Gelen cevabı aç (JSON)
+            const cevap = await istek.json();
+
+            // 5. Sonucu ekrana yaz
+            document.getElementById("sonucKutusu").innerHTML = 
+                "KDV'li Fiyat: " + cevap.sonuc + " TL";
+        }
+    </script>
+</body>
+</html>
